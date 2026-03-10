@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f9;
+      color: #111827;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #172b45;
+      padding: 16px 24px;
+      color: white;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    input {
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: white;
+    }
+
+    .table-container {
+      margin-top: 24px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">📚 Library</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="books.html">Books</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="borrow.html">Borrow</a></li>
+      <li><a href="search.html">Search</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Add Member</h2>
+
+    <form id="memberForm">
+      <div class="form-group">
+        <input type="text" id="memberId" placeholder="Member ID" required />
+        <input type="text" id="memberName" placeholder="Full Name" required />
+        <input type="email" id="memberEmail" placeholder="Email" required />
+        <input type="text" id="memberPhone" placeholder="Phone Number" required />
+      </div>
+
+      <button type="submit" class="btn-primary">Add Member</button>
+    </form>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="membersTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let members = JSON.parse(localStorage.getItem("members")) || [];
+
+    const memberForm = document.getElementById("memberForm");
+    const membersTable = document.getElementById("membersTable");
+
+    function saveMembers() {
+      localStorage.setItem("members", JSON.stringify(members));
+    }
+
+    function renderMembers() {
+      membersTable.innerHTML = "";
+
+      members.forEach((member, index) => {
+        const row = `
+          <tr>
+            <td>${member.id}</td>
+            <td>${member.name}</td>
+            <td>${member.email}</td>
+            <td>${member.phone}</td>
+            <td>
+              <button class="btn-danger" onclick="deleteMember(${index})">Delete</button>
+            </td>
+          </tr>
+        `;
+        membersTable.innerHTML += row;
+      });
+    }
+
+    memberForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const id = document.getElementById("memberId").value.trim();
+      const name = document.getElementById("memberName").value.trim();
+      const email = document.getElementById("memberEmail").value.trim();
+      const phone = document.getElementById("memberPhone").value.trim();
+
+      if (!id || !name || !email || !phone) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      members.push({ id, name, email, phone });
+      saveMembers();
+      renderMembers();
+      memberForm.reset();
+    });
+
+    function deleteMember(index) {
+      members.splice(index, 1);
+      saveMembers();
+      renderMembers();
+    }
+
+    renderMembers();
+  </script>
+</body>
+</html>

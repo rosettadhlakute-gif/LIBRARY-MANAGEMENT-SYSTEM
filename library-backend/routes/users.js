@@ -1,23 +1,40 @@
-const express = require("express");
-const router = express.Router();
-const db = require("../db");
+const express = require("express")
+const router = express.Router()
+const db = require("../db")
 
-// GET users
-router.get("/", async (req, res) => {
-  const result = await db.query("SELECT * FROM users ORDER BY id DESC");
-  res.json(result.rows);
-});
 
-// ADD user
-router.post("/", async (req, res) => {
-  const { name, email, phone } = req.body;
+// GET MEMBERS
+router.get("/", (req,res)=>{
 
-  const result = await db.query(
-    "INSERT INTO users (name,email,phone) VALUES ($1,$2,$3) RETURNING *",
-    [name, email, phone]
-  );
+db.query("SELECT * FROM members",(err,result)=>{
 
-  res.json(result.rows[0]);
-});
+if(err) throw err
+res.json(result)
 
-module.exports = router;
+})
+
+})
+
+
+// ADD MEMBER
+router.post("/",(req,res)=>{
+
+const {member_id,name,email,phone} = req.body
+
+db.query(
+
+"INSERT INTO members(member_id,name,email,phone) VALUES (?,?,?,?)",
+
+[member_id,name,email,phone],
+
+(err,result)=>{
+
+if(err) throw err
+res.json({message:"Member added"})
+
+})
+
+})
+
+
+module.exports = router

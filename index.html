@@ -1,103 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Library Dashboard</title>
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinematic Library Trailer</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#020617;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 30px;
+background:#111827;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+}
+
+.nav-links{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-weight:500;
+}
+
+/* HERO TRAILER */
+
+.hero{
+height:70vh;
+display:flex;
+align-items:center;
+padding-left:60px;
+background:
+linear-gradient(to right, rgba(2,6,23,0.95), rgba(2,6,23,0.3)),
+url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80")
+center/cover no-repeat;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.hero p{
+max-width:500px;
+color:#cbd5e1;
+font-size:18px;
+}
+
+/* SECTION */
+
+.section{
+padding:40px 40px;
+}
+
+.section h2{
+margin-bottom:20px;
+font-size:28px;
+}
+
+/* CAROUSEL */
+
+.carousel{
+display:flex;
+gap:20px;
+overflow-x:auto;
+scroll-behavior:smooth;
+padding-bottom:10px;
+}
+
+.carousel::-webkit-scrollbar{
+display:none;
+}
+
+/* BOOK POSTERS */
+
+.book-card{
+min-width:220px;
+background:#111827;
+border-radius:12px;
+overflow:hidden;
+cursor:pointer;
+transition:transform .3s;
+}
+
+.book-card:hover{
+transform:scale(1.08);
+}
+
+.book-card img{
+width:100%;
+height:320px;
+object-fit:cover;
+}
+
+.book-info{
+padding:12px;
+}
+
+.book-title{
+font-weight:bold;
+margin-bottom:5px;
+}
+
+.book-author{
+font-size:14px;
+color:#cbd5e1;
+}
+
+.book-qty{
+font-size:13px;
+color:#60a5fa;
+}
+
+</style>
 </head>
+
 <body>
 
-<div class="layout">
+<nav class="navbar">
 
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <h2> LMS</h2>
-    <button onclick="showSection('dashboard')">Dashboard</button>
-    <button onclick="showSection('books')">Books</button>
-    <button onclick="showSection('users')">Users</button>
-    <button onclick="showSection('borrow')">Borrow</button>
-    <button onclick="logout()" class="logout">Logout</button>
-  </aside>
+<div class="logo">📚 Library</div>
 
-  <!-- Main -->
-  <main class="content">
+<ul class="nav-links">
+<li><a href="index.html">Dashboard</a></li>
+<li><a href="books.html">Books</a></li>
+<li><a href="members.html">Members</a></li>
+<li><a href="borrow.html">Borrow</a></li>
+<li><a href="search.html">Search</a></li>
+</ul>
 
-    <section id="dashboard" class="active">
-      <h2>Dashboard</h2>
-      <div class="cards">
-        <div class="card">Total Books: <span id="totalBooks">0</span></div>
-        <div class="card">Available: <span id="availableBooks">0</span></div>
-        <div class="card">Borrowed: <span id="borrowedBooks">0</span></div>
-        <div class="card">Users: <span id="totalUsers">0</span></div>
-      </div>
-    </section>
+</nav>
 
-    <section id="books">
-      <h2>Books</h2>
-      <input id="bookTitle" placeholder="Title">
-      <input id="bookAuthor" placeholder="Author">
-      <input id="bookCategory" placeholder="Category">
-      <button onclick="addBook()">Add</button>
+<!-- HERO -->
 
-      <table>
-        <thead>
-          <tr>
-            <th>Title</th>
-            <th>Author</th>
-            <th>Category</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="bookTable"></tbody>
-      </table>
-    </section>
+<div class="hero">
 
-    <section id="users">
-      <h2>Users</h2>
-      <input id="userName" placeholder="Name">
-      <input id="userEmail" placeholder="Email">
-      <input id="userPhone" placeholder="Phone">
-      <button onclick="addUser()">Add</button>
+<div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="userTable"></tbody>
-      </table>
-    </section>
+<h1>Library Trailer</h1>
 
-    <section id="borrow">
-      <h2>Borrow / Return</h2>
-      <select id="borrowUser"></select>
-      <select id="borrowBook"></select>
-      <button onclick="issueBook()">Issue</button>
+<p>
+Explore your library collection like a movie trailer.
+Hover over posters to preview books.
+</p>
 
-      <table>
-        <thead>
-          <tr>
-            <th>User</th>
-            <th>Book</th>
-            <th>Date</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="borrowTable"></tbody>
-      </table>
-    </section>
 
-  </main>
 </div>
 
-<script src="js/auth.js"></script>
-<script src="js/app.js"></script>
+</div>
+
+<!-- BOOK POSTERS -->
+
+<div class="section">
+
+<h2>Now Showing</h2>
+
+<div class="carousel" id="booksCarousel"></div>
+
+</div>
+
+<script>
+
+let books = JSON.parse(localStorage.getItem("books")) || []
+
+const carousel = document.getElementById("booksCarousel")
+
+const posters=[
+"https://images.unsplash.com/photo-1512820790803-83ca734da794",
+"https://images.unsplash.com/photo-1519682337058-a94d519337bc",
+"https://images.unsplash.com/photo-1495446815901-a7297e633e8d",
+"https://images.unsplash.com/photo-1516979187457-637abb4f9353",
+"https://images.unsplash.com/photo-1506880018603-83d5b814b5a6"
+]
+
+function loadBooks(){
+
+carousel.innerHTML=""
+
+books.forEach((book,index)=>{
+
+let poster = posters[index % posters.length]
+
+carousel.innerHTML +=`
+
+<div class="book-card">
+
+<img src="${poster}?auto=format&fit=crop&w=400&q=80">
+
+<div class="book-info">
+
+<div class="book-title">${book.title}</div>
+<div class="book-author">${book.author}</div>
+<div class="book-qty">Available: ${book.quantity}</div>
+
+</div>
+
+</div>
+
+`
+
+})
+
+}
+
+loadBooks()
+
+</script>
+
 </body>
 </html>
